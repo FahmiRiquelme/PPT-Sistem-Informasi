@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis dan Transformasi Digital SISDM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. SETUP & CORE PRINCIPLES */
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #cbd5e1;
+            display: grid;
+            gap: 30px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            padding: 40px 0;
+            place-items: center;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Lato', sans-serif;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            width: 1280px;
+            /* Animation for slide entry */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Background Design Elements */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.02) 0%, rgba(255, 255, 255, 0) 50%, rgba(79, 70, 229, 0.02) 100%);
+            z-index: 0;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* 2. TYPOGRAPHY */
+        h1, h2, h3 {
+            color: #1e1b4b;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        .slide-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: left;
+            width: 100%;
+            border-left: 10px solid #4f46e5;
+            padding-left: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 { font-size: 60px; line-height: 1.1; margin-bottom: 25px; }
+        p, li, td, th { font-size: 19px; line-height: 1.6; color: #334155; }
+        
+        .subtitle { font-size: 26px; color: #4f46e5; font-weight: 600; margin-bottom: 40px; }
+
+        /* 3. LAYOUT DEFINITIONS */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Bleed Image Layout */
+        .slide-container.bleed-image-layout {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            padding: 0;
+            align-items: start;
+        }
+.bleed-image-layout .content-container { padding: 80px 60px; }
+.bleed-image-layout .image-container { height: 720px; overflow: hidden; width: 100%; background: #ffffff; display: flex; align-items: center; justify-content: center; }
+.bleed-image-layout img.bleed-image-side { width: 100%; height: 100%; object-fit: contain; padding-left: 50px; }
+
+        /* Two Column Tiled Text */
+        .two-column.tiled { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; }
+        .two-column.tiled > div {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+        .two-column.tiled > div:hover { transform: translateY(-5px); border-color: #4f46e5; box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.1); }
+        .two-column.tiled h3 { color: #4338ca; font-size: 26px; margin-bottom: 15px; }
+
+        /* Tiled Content with Icons */
+        .tiled-content { display: flex; gap: 20px; width: 100%; }
+        .tile {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .tile:hover { transform: scale(1.02); border-color: #4f46e5; }
+        .tile .icon { font-size: 48px; color: #4f46e5; margin-bottom: 20px; display: block; }
+
+        /* Table Styling */
+        .table-layout table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .table-layout th { background: #1e1b4b; color: white; padding: 22px; text-align: left; font-family: 'Poppins'; }
+        .table-layout td { padding: 20px; border-bottom: 1px solid #f1f5f9; background: white; }
+        .table-layout tr:nth-child(even) td { background: #f8fafc; }
+
+        /* Timeline Layout */
+        .timeline-layout { display: flex; justify-content: space-between; position: relative; width: 100%; height: 400px; margin-top: 50px; }
+        .timeline-line { position: absolute; top: 50%; left: 0; width: 100%; height: 6px; background: #e2e8f0; transform: translateY(-3px); }
+        .timeline-item { position: relative; width: 18%; z-index: 1; text-align: center; }
+        .timeline-item::after { content: ''; width: 28px; height: 28px; background: #4f46e5; border: 5px solid #fff; border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: all 0.3s ease; }
+        .timeline-item:hover::after { transform: translate(-50%, -50%) scale(1.3); background: #ec4899; }
+        .timeline-item .content-wrapper { position: absolute; width: 100%; left: 0; }
+        .timeline-item:nth-child(odd) .content-wrapper { bottom: 50%; margin-bottom: 45px; }
+        .timeline-item:nth-child(even) .content-wrapper { top: 50%; margin-top: 45px; }
+
+        /* Metrics Grid */
+        .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; width: 100%; }
+        .metric-card { background: #fff; padding: 40px; border-radius: 24px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 30px; transition: transform 0.3s; }
+        .metric-card:hover { transform: translateY(-5px); }
+        .metric-card .value { font-size: 80px; font-weight: 700; color: #4f46e5; font-family: 'Poppins'; line-height: 1; }
+        .metric-card .label { font-size: 24px; font-weight: 600; color: #64748b; }
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Judul Utama -->
+<div class="slide-container bleed-image-layout" id="slide1">
+    <div class="content-container">
+        <h1>Analisis dan Transformasi Digital SISDM</h1>
+        <p class="subtitle">Modernisasi Manajemen Aset Strategis</p>
+        <p>Studi kasus modernisasi manajemen aset strategis melalui integrasi teknologi HRIS yang adaptif guna efisiensi jangka panjang.</p>
+        <div style="margin-top: 50px; border-top: 2px solid #e2e8f0; padding-top: 30px;">
+            <p style="font-weight: 700; margin-bottom: 5px;">Disusun Oleh:</p>
+            <p style="margin: 0; color: #4f46e5; font-weight: 600;">Fahmi Riquelmi (251011700189) | Muhd Khalid (251011700941)</p>
+            <p style="margin: 0; color: #4f46e5; font-weight: 600;">Jason Vito (251011700162) | Adefa Rizky (251011700184)</p>
+            <p style="margin-top: 20px; font-weight: 700; color: #1e1b4b;">Universitas Pamulang (Viktor)</p>
+        </div>
+    </div>
+    <div class="image-container">
+        <!-- Menggunakan gambar yang sama secara konsisten sesuai instruksi -->
+        <img class="bleed-image-side" src="Gambar/Gemini_Generated_Image_kq2oy9kq2oy9kq2o.png" alt="Empat pria profesional sedang berdiskusi di depan layar data analitik">
+    </div>
+</div>
+
+<!-- Slide 2: Hambatan Administrasi Manual -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Hambatan Administrasi Manual</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Proses Tradisional</h3>
+                <p>Ketergantungan pada spreadsheet manual dan dokumen fisik menciptakan hambatan operasional serius serta risiko kehilangan data yang tinggi.</p>
+            </div>
+            <div>
+                <h3>Rekrutmen Lambat</h3>
+                <p>Birokrasi internal yang tidak efisien menghambat pertumbuhan perusahaan dan menurunkan daya saing dalam mendapatkan talenta terbaik.</p>
+            </div>
+            <div>
+                <h3>Data Absensi</h3>
+                <p>Pemantauan absensi secara real-time sulit dilakukan tanpa sensor digital, menyulitkan proses verifikasi dan pelaporan rutin HRD.</p>
+            </div>
+            <div>
+                <h3>Data Tersebar</h3>
+                <p>Data karyawan yang tidak terpusat menyulitkan manajemen mendapatkan gambaran utuh tentang kondisi dan potensi tenaga kerja.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Fondasi Teoretis HRIS -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Fondasi Teoretis: HRIS</h2>
+    <div class="content-area">
+        <p style="margin-bottom: 40px; font-size: 22px; text-align: center; max-width: 1000px; align-self: center;">HRIS menghubungkan kebijakan SDM dengan teknologi untuk menciptakan aset kompetitif melalui efisiensi operasional.</p>
+        <div class="tiled-content">
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-bolt-lightning"></i></span>
+                <h3>Efisiensi Data</h3>
+                <p>Meningkatkan kecepatan pengolahan data dan kemudahan aksesibilitas bagi seluruh level karyawan perusahaan.</p>
+            </div>
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-chess-knight"></i></span>
+                <h3>Peran Strategis</h3>
+                <p>Otomatisasi tugas rutin memungkinkan HRD berfokus pada pengembangan talenta dan perencanaan suksesi masa depan.</p>
+            </div>
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-check-double"></i></span>
+                <h3>Integritas Data</h3>
+                <p>Integrasi data memastikan laporan manajemen transparan, kredibel, dan akurat tanpa informasi tumpang tindih.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Risiko Inefisiensi Kertas -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Risiko Ketergantungan Kertas</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="font-size: 20px;">1. Isi Formulir</h3>
+                    <p style="font-size: 14px;">Proses manual dimulai dengan pengambilan dan pengisian formulir cetak fisik.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="font-size: 20px;">2. Tanda Tangan</h3>
+                    <p style="font-size: 14px;">Verifikasi fisik tanda tangan basah oleh atasan yang memakan waktu.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="font-size: 20px;">3. Validasi HRD</h3>
+                    <p style="font-size: 14px;">Cross-check manual dengan jatah cuti oleh admin personalia.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="font-size: 20px;">4. Input Data</h3>
+                    <p style="font-size: 14px;">Admin menginput data ke spreadsheet yang rentan kesalahan ketik.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3 style="font-size: 20px;">5. Pengarsipan</h3>
+                    <p style="font-size: 14px;">Penyimpanan di lemari arsip fisik yang butuh ruang dan biaya tinggi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Dampak Sistem Manual -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">Dampak Kerugian Operasional</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile" style="border-top: 6px solid #ef4444;">
+                <span class="icon" style="color:#ef4444;"><i class="fa-solid fa-money-bill-transfer"></i></span>
+                <h3>Kesalahan Payroll</h3>
+                <p>Input data manual memicu kesalahan perhitungan gaji yang merusak profesionalisme perusahaan di mata karyawan.</p>
+            </div>
+            <div class="tile" style="border-top: 6px solid #f59e0b;">
+                <span class="icon" style="color:#f59e0b;"><i class="fa-solid fa-hourglass-half"></i></span>
+                <h3>Inefisiensi Waktu</h3>
+                <p>Pencarian informasi yang lama akibat redundansi data menghambat alur kerja tim secara signifikan.</p>
+            </div>
+            <div class="tile" style="border-top: 6px solid #6366f1;">
+                <span class="icon" style="color:#6366f1;"><i class="fa-solid fa-people-group"></i></span>
+                <h3>Moral Karyawan</h3>
+                <p>Ketiadaan kontrol data transparan menciptakan jarak komunikasi dan menurunkan motivasi kerja SDM.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Perbandingan Sistem -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Manual vs Digital (HRIS)</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kriteria Evaluasi</th>
+                        <th>Metode Lama (Manual)</th>
+                        <th>Sistem Modern (HRIS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kecepatan</strong></td>
+                        <td>Lambat & Birokrasi Berbelit</td>
+                        <td>Proses Instan & Real-time</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Akurasi Data</strong></td>
+                        <td>Rendah (Human Error)</td>
+                        <td>Sangat Tinggi (Validasi Sistem)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Biaya Operasional</strong></td>
+                        <td>Tinggi (Kertas & Ruang Arsip)</td>
+                        <td>Rendah (Efisiensi Infrastruktur)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aksesibilitas</strong></td>
+                        <td>Terbatas di Kantor</td>
+                        <td>Dapat Diakses Mobile/Web</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Keamanan</strong></td>
+                        <td>Risiko Kerusakan Fisik</td>
+                        <td>Enkripsi & Backup Otomatis</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Arsitektur Solusi HRIS -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">Arsitektur Solusi Modern</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-user-check"></i></span>
+                <h3>Self-Service</h3>
+                <p>Karyawan dapat memperbarui data pribadi dan slip gaji secara mandiri via web.</p>
+            </div>
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-file-invoice"></i></span>
+                <h3>Payroll Auto</h3>
+                <p>Integrasi absensi langsung ke sistem penggajian memastikan akurasi finansial.</p>
+            </div>
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-chart-pie"></i></span>
+                <h3>Insight Dasbor</h3>
+                <p>Visualisasi KPI tim yang memudahkan manajer mengambil keputusan strategis.</p>
+            </div>
+            <div class="tile">
+                <span class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                <h3>Cloud Base</h3>
+                <p>Skalabilitas sistem tinggi dengan database yang aman dan andal.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Digitalisasi Pengajuan Cuti -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">Alur Kerja Digital Pengajuan Cuti</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line" style="background: linear-gradient(to right, #4f46e5, #ec4899);"></div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>Input Sistem</h3>
+                    <p style="font-size: 15px;">Karyawan input cuti di portal, sistem cek jatah otomatis.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>Persetujuan</h3>
+                    <p style="font-size: 15px;">Notifikasi dikirim ke ponsel atasan untuk approval cepat.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>Update Data</h3>
+                    <p style="font-size: 15px;">Database update real-time, sisa jatah berkurang otomatis.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="content-wrapper">
+                    <h3>Sinkronisasi</h3>
+                    <p style="font-size: 15px;">Sinkron ke kalender departemen dan laporan akhir bulan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Proyeksi Manfaat -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Proyeksi Manfaat Transformasi</h2>
+    <div class="content-area">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="value">60%</div>
+                <div class="label">Peningkatan Efisiensi<br>Administrasi</div>
+            </div>
+            <div class="metric-card">
+                <div class="value">99%</div>
+                <div class="label">Tingkat Akurasi<br>Informasi SDM</div>
+            </div>
+            <div class="metric-card">
+                <div class="value">100%</div>
+                <div class="label">Kecepatan Respons<br>Laporan Bulanan</div>
+            </div>
+            <div class="metric-card">
+                <div class="value">100%</div>
+                <div class="label">Keamanan Aset<br>Data Perusahaan</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Penutup -->
+<div class="slide-container" id="slide10" style="background: linear-gradient(rgba(30, 27, 75, 0.85), rgba(30, 27, 75, 0.85)), url('Gambar/Gemini_Generated_Image_kq2oy9kq2oy9kq2o.png'); background-size: cover; background-position: center;">
+    <div class="content-area" style="text-align: center; color: white;">
+        <h2 style="color: white; font-size: 56px; margin-bottom: 20px;">Masa Depan HRD yang Adaptif</h2>
+        <p style="color: #e2e8f0; font-size: 26px; max-width: 900px; margin: 0 auto 50px;">Digitalisasi adalah langkah strategis untuk keberlanjutan dan integritas sistem sumber daya manusia.</p>
+        <div style="width: 100px; height: 4px; background: #4f46e5; margin: 0 auto 50px;"></div>
+        <p style="font-weight: 700; font-size: 24px;">Terima Kasih</p>
+        <p style="color: #94a3b8; font-size: 18px; margin-top: 10px;">Analisis & Transformasi Digital SISDM — Universitas Pamulang</p>
+    </div>
+</div>
+
+</body>
+</html>
